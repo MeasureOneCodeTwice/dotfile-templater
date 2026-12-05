@@ -8,7 +8,9 @@ function main() {
     config = parseConfig();
   } catch (e) {
     const error = ApplicationError.fromError(e);
-    throw error.annotate("Failed to generate config");
+    throw error.annotate(
+      "Failed to generate config. Use --help for usage information",
+    );
   }
 
   const files = recursiveFileIterator(config.templateDirectory);
